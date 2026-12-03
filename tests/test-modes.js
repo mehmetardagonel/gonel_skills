@@ -33,7 +33,7 @@ on(say('hi'));
 off(say('plan', 'plan'));
 off(say('/grill-me x'));
 on(say('go', 'acceptEdits'));
-assert(start().includes('Two modes') && !/PAUSED (/.test(start()));
+assert(start().includes('Two modes') && !start().includes('PAUSED ('));
 assert.equal(subagent(), '');
 for (const prefix of ['', 'gonel:']) {
   for (const wrap of [(n) => '/' + prefix + n + ' topic', (n) => envelope(prefix + n)]) {
