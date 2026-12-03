@@ -1,0 +1,5 @@
+{
+  "name": "gonel-skills",
+  "owner": { "name": "mehmetardagonel" },
+  "plugins": [{ "name": "gonel", "source": "./", "description": "Geliştirme ve öğrenme modları." }]
+}

@@ -7,23 +7,23 @@ Global Claude Code kurulumum: 2 mod, 7 skill ve caveman plugin'i. Amaç iş çı
 | `/development` (varsayılan) | İş çıkarmak | Açık, plan modunda duraklar | `/grill-me` → `/unslop` → `/verification` → `/recall` |
 | `/learning` | Anlamak | Kapalı | `/first-principles` → `/pair-mentor` → `/active-recall` |
 
-Kuralların tamamı [CLAUDE.md](CLAUDE.md) dosyasında.
+Kuralların tamamı [hooks/rules.md](hooks/rules.md) dosyasında. Plugin bunu her oturumun başında yükler.
 
 ## Neden iki mod
 
 İş çıkarırken kısa cevap ve bitmiş kod isterim. Öğrenirken ikisi de zarar verir: kısa cevap açıklamayı keser, hazır kod da düşünme işini elimden alır. Mod her oturum için ayrı tutulur, yani bir pencerede çalışırken diğerinde öğrenebilirim.
 
-Modu Claude değil, caveman'in hook'u değiştirir. Yazılan komuta bakar ve `~/.claude/session-modes/<session_id>` dosyasına kaydeder. Bir moda ait skill'i yazmak da o moda geçirir: `/pair-mentor` öğrenmeye, `/verification` geliştirmeye. `/grill-me` modu değiştirmez.
+Modu Claude değil, plugin'in hook'u değiştirir. Yazılan komuta bakar ve `~/.claude/session-modes/<session_id>` dosyasına kaydeder. Bir moda ait skill'i yazmak da o moda geçirir: `/pair-mentor` öğrenmeye, `/verification` geliştirmeye. `/grill-me` modu değiştirmez.
 
 ## Neden bu skill'ler
 
 **grill-me.** Plan kilitlenmeden önce açık kararları tur tur sorar, her soruya önerilen cevabı ekler. Koddan bulunabilecek şeyi sormaz.
 
-**unslop.** Yapay zekâ kokan yazıyı temizler: dolgu cümleler, abartılı kelimeler, gereksiz kalıplar. Kod değil, metin düzenler. Kök nedeni düzeltme ve şişirmeme kuralı `CLAUDE.md` içinde.
+**unslop.** Yapay zekâ kokan yazıyı temizler: dolgu cümleler, abartılı kelimeler, gereksiz kalıplar. Kod değil, metin düzenler. Kök nedeni düzeltme ve şişirmeme kuralı `hooks/rules.md` içinde.
 
 **verification.** "Bitti" demeden önce gerçek çıktıya bakmayı zorunlu tutar. "Derlendi" kanıt sayılmaz.
 
-**recall.** Geçmiş sohbetlerden, git'ten ve issue'lardan nerede kaldığımı çıkarır. Tekrarlanan düzeltmeleri lint kuralına ya da `CLAUDE.md` satırına çevirme kuralı `CLAUDE.md` içinde.
+**recall.** Geçmiş sohbetlerden, git'ten ve issue'lardan nerede kaldığımı çıkarır. Tekrarlanan düzeltmeleri lint kuralına ya da `CLAUDE.md` satırına çevirme kuralı `hooks/rules.md` içinde.
 
 **first-principles.** Konuyu özetlemez. Önce çözdüğü problemi, sonra mekanizmayı, küçük sayılarla bir örneği ve sınırlarını anlatır.
 
@@ -53,21 +53,23 @@ Orijinaller MIT lisanslı, metinleri [licenses/](licenses/) klasöründe.
 
 ## Kurulum
 
-Git Bash, macOS ya da Linux. `~/.claude/CLAUDE.md` doluysa üstüne kopyalama, içeriği elle birleştir.
+Her makinede bir kez. Node gerekir, repo private ise GitHub erişimi de.
 
 ```bash
-mkdir -p ~/.claude/skills
-cp -r skills/* ~/.claude/skills/
-cp -n CLAUDE.md ~/.claude/CLAUDE.md
-
 claude plugin marketplace add JuliusBrussee/caveman
 claude plugin install caveman@caveman
-
-# Modları ve plan modu duraklatmasını ekleyen yama (caveman 5.1.0)
-patch -p1 -d ~/.claude/plugins/cache/caveman/caveman/5.1.0 < patches/caveman-modes.patch
-
-# Yamayı dene
-node tests/test-modes.js ~/.claude/plugins/cache/caveman/caveman/5.1.0/src/hooks
+claude plugin marketplace add mehmetardagonel/gonel_skills
+claude plugin install gonel@gonel-skills
 ```
 
-Caveman güncellenince yama silinir ve yeni sürümün klasörüne tekrar uygulanması gerekir. O arada mod geçişi ve otomatik duraklatma çalışmaz, yalnızca `CLAUDE.md` ve skill kuralları kalır.
+Sonra `~/.claude/settings.json` dosyasına ekle (`env` varsa içine):
+
+```json
+"env": { "CAVEMAN_REINFORCE": "0" }
+```
+
+Bu, caveman'in her mesajdaki hatırlatmasını kapatır. Hatırlatmayı mod'a göre bu plugin verir.
+
+Güncelleme: `claude plugin marketplace update gonel-skills`, sonra `claude plugin update gonel@gonel-skills`. Skill değiştirince `.claude-plugin/plugin.json` içindeki `version` değerini artır. Test: `node tests/test-modes.js`.
+
+Caveman yamalanmaz. Öğrenme modunda açılışta yüklenen caveman kuralları context'te kalır, "CAVEMAN PAUSED" mesajı onları geçersiz kılar.

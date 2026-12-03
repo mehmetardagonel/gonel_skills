@@ -17,6 +17,8 @@ Every session starts in `development`. The user switches by typing a command. A 
 | `pair-mentor` | The user writes the code. Never write the full solution. |
 | `active-recall` | Test understanding, then make flashcards. |
 
+- The skills come from the `gonel` plugin, so they may be listed as `gonel:<name>`.
+- The skills come from the `gonel` plugin, so they may be listed as `gonel:<name>`.
 - Do not use the three learning skills in development mode unless the user asks for them.
 - Do not add other planning or execution skills on top.
 - When a message says `CAVEMAN PAUSED`, ignore caveman rules and write normal prose. The pause also holds for the whole `/grill-me` interview.
