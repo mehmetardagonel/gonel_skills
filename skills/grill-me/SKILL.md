@@ -26,7 +26,7 @@ Word each question so "yes" accepts your recommended answer.
 
 ## A round with several questions is an HTML page
 
-A round with one question stays in chat in the format above. A round with two or more questions does not: build one self-contained HTML page for the round, and in chat write only one line with the number of questions and the page's link or path. Write the page in the user's language.
+A round with one question stays in chat in the format above. A round with two or more questions does not: build one self-contained HTML page for the round, and in chat write only one line with the number of questions and the page's link or path. Write the page in English, whatever language the conversation uses.
 
 The page holds:
 
