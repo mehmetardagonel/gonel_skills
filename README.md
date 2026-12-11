@@ -17,7 +17,7 @@ Modu Claude değil, plugin'in hook'u değiştirir. Yazılan komuta bakar ve `~/.
 
 ## Neden bu skill'ler
 
-**grill-me.** Plan kilitlenmeden önce açık kararları tur tur sorar, her soruya önerilen cevabı ekler. Koddan bulunabilecek şeyi sormaz.
+**grill-me.** Plan kilitlenmeden önce açık kararları tur tur sorar, her soruya önerilen cevabı ekler. Koddan bulunabilecek şeyi sormaz. Birden fazla soru olan turu HTML sayfası olarak verir: her soru bir kart, cevaplar sayfanın altında kopyalanıp sohbete yapıştırılır.
 
 **unslop.** Yapay zekâ kokan yazıyı temizler: dolgu cümleler, abartılı kelimeler, gereksiz kalıplar. Kod değil, metin düzenler. Kök nedeni düzeltme ve şişirmeme kuralı `hooks/rules.md` içinde.
 
