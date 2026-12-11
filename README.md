@@ -9,6 +9,8 @@ Global Claude Code kurulumum: 2 mod, 8 skill ve caveman plugin'i. Amaç iş çı
 
 Kuralların tamamı [hooks/rules.md](hooks/rules.md) dosyasında. Plugin bunu her oturumun başında yükler.
 
+İki modda da görsel anlatımlar (şema, akış, karşılaştırma, etkileşimli örnek) HTML sayfası olarak hazırlanır, sohbete ASCII şema çizilmez. Düz veri tabloları sohbette kalabilir.
+
 ## Neden iki mod
 
 İş çıkarırken kısa cevap ve bitmiş kod isterim. Öğrenirken ikisi de zarar verir: kısa cevap açıklamayı keser, hazır kod da düşünme işini elimden alır. Mod her oturum için ayrı tutulur, yani bir pencerede çalışırken diğerinde öğrenebilirim.

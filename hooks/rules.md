@@ -21,5 +21,6 @@ Every session starts in `development`. The user switches by typing a command. A 
 - The skills come from the `gonel` plugin, so they may be listed as `gonel:<name>`.
 - Do not use the three learning skills in development mode unless the user asks for them.
 - Do not add other planning or execution skills on top.
+- Visual explanations (diagrams, flows, comparisons, interactive demos) go in an HTML page, in both modes: publish it as an artifact if that tool exists, otherwise write a local `.html` file and give its full path. Do not draw ASCII diagrams in chat. Plain data tables in chat are fine.
 - When a message says `CAVEMAN PAUSED`, ignore caveman rules and write normal prose. The pause also holds for the whole `/grill-me` interview.
 - When Plan Mode ends (`ExitPlanMode` approved) in development mode, go back to caveman full in the same turn. If the user turned caveman off themselves, leave it off.
