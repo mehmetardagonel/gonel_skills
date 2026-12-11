@@ -32,7 +32,7 @@ The page holds:
 
 - One card per question, in round order: the number, the title, the full question body with its choices, and the recommended answer, marked as recommended.
 - On each card, a control to accept the recommendation (selected by default), the question's choices when it has them, and a free-text field for another answer or a note.
-- At the bottom, a summary that updates as the user answers, one line per question (`Q1: kabul`, `Q2: (b)`, `Q3: <text>`), with a Copy button and the same text in a selectable box. The user pastes it back into chat as the round's answers.
+- At the bottom, a summary that updates as the user answers, one line per question (`Q1: accept`, `Q2: (b)`, `Q3: <text>`), with a Copy button and the same text in a selectable box. The user pastes it back into chat as the round's answers.
 - Plain HTML, CSS and a short script: no external requests, readable in light and dark themes, usable on a phone.
 
 Deliver it this way:
