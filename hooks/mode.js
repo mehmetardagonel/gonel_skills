@@ -6,7 +6,7 @@ const os = require('os');
 const path = require('path');
 
 const LEARNING = ['learning', 'first-principles', 'pair-mentor', 'active-recall'];
-const DEVELOPMENT = ['development', 'unslop', 'verification', 'recall'];
+const DEVELOPMENT = ['development', 'iterate', 'unslop', 'verification', 'recall'];
 const claudeDir = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');
 
 const readText = (file) => {

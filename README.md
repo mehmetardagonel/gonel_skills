@@ -1,10 +1,10 @@
 # gonel_skills
 
-Global Claude Code kurulumum: 2 mod, 7 skill ve caveman plugin'i. Amaç iş çıkarmayı (shipping) öğrenmekten ayırmak.
+Global Claude Code kurulumum: 2 mod, 8 skill ve caveman plugin'i. Amaç iş çıkarmayı (shipping) öğrenmekten ayırmak.
 
 | Mod | Amaç | Caveman | Sıra |
 |---|---|---|---|
-| `/development` (varsayılan) | İş çıkarmak | Açık, plan modunda duraklar | `/grill-me` → `/unslop` → `/verification` → `/recall` |
+| `/development` (varsayılan) | İş çıkarmak | Açık, plan modunda duraklar | `/grill-me` → (`/iterate`) → `/unslop` → `/verification` → `/recall` |
 | `/learning` | Anlamak | Kapalı | `/first-principles` → `/pair-mentor` → `/active-recall` |
 
 Kuralların tamamı [hooks/rules.md](hooks/rules.md) dosyasında. Plugin bunu her oturumun başında yükler.
@@ -13,11 +13,13 @@ Kuralların tamamı [hooks/rules.md](hooks/rules.md) dosyasında. Plugin bunu he
 
 İş çıkarırken kısa cevap ve bitmiş kod isterim. Öğrenirken ikisi de zarar verir: kısa cevap açıklamayı keser, hazır kod da düşünme işini elimden alır. Mod her oturum için ayrı tutulur, yani bir pencerede çalışırken diğerinde öğrenebilirim.
 
-Modu Claude değil, plugin'in hook'u değiştirir. Yazılan komuta bakar ve `~/.claude/session-modes/<session_id>` dosyasına kaydeder. Bir moda ait skill'i yazmak da o moda geçirir: `/pair-mentor` öğrenmeye, `/verification` geliştirmeye. `/grill-me` modu değiştirmez.
+Modu Claude değil, plugin'in hook'u değiştirir. Yazılan komuta bakar ve `~/.claude/session-modes/<session_id>` dosyasına kaydeder. Bir moda ait skill'i yazmak da o moda geçirir: `/pair-mentor` öğrenmeye, `/verification` ve `/iterate` geliştirmeye. `/grill-me` modu değiştirmez.
 
 ## Neden bu skill'ler
 
 **grill-me.** Plan kilitlenmeden önce açık kararları tur tur sorar, her soruya önerilen cevabı ekler. Koddan bulunabilecek şeyi sormaz. Birden fazla soru olan turu İngilizce bir HTML sayfası olarak verir: her soru bir kart, cevaplar sayfanın altında kopyalanıp sohbete yapıştırılır.
+
+**iterate.** Yalnız başarısı bir sayıyla ölçülen işler için (arama doğruluğu, model, hız). Özellik ancak ölçülmüş bir hatayı hedefliyorsa ve hangi metriği ne kadar oynatacağı önceden yazılmışsa yapılır. Önce deterministik testler ve değerlendirme düzeneği kurulur; her iterasyonda tek değişiklik, ayarın arkasında, baseline'a karşı ölçülür, tutulur ya da geri alınır ve karar günlüğüne yazılır. Ayar yalnız dev setle yapılır; 3 iterasyon kazançsız geçerse durulur.
 
 **unslop.** Yapay zekâ kokan yazıyı temizler: dolgu cümleler, abartılı kelimeler, gereksiz kalıplar. Kod değil, metin düzenler. Kök nedeni düzeltme ve şişirmeme kuralı `hooks/rules.md` içinde.
 

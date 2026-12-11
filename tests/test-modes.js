@@ -44,7 +44,7 @@ for (const prefix of ['', 'gonel:']) {
       off(subagent());
       on(say(wrap('development')));
     }
-    for (const n of ['unslop', 'verification', 'recall']) {
+    for (const n of ['iterate', 'unslop', 'verification', 'recall']) {
       say('/learning');
       on(say(wrap(n)));
     }

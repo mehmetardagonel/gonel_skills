@@ -4,12 +4,13 @@ Every session starts in `development`. The user switches by typing a command. A 
 
 | Mode | Goal | Caveman | Pipeline |
 |---|---|---|---|
-| `/development` | Ship | FULL, paused in Plan Mode | `/grill-me` -> `/unslop` -> `/verification` -> `/recall` |
+| `/development` | Ship | FULL, paused in Plan Mode | `/grill-me` -> (`/iterate`) -> `/unslop` -> `/verification` -> `/recall` |
 | `/learning` | Understand | OFF | `/first-principles` -> `/pair-mentor` -> `/active-recall` |
 
 | Skill | Owns |
 |---|---|
 | `grill-me` | Clarify requirements and lock the plan, in Plan Mode, before any edit. |
+| `iterate` | Optional, only for work judged by a metric: necessity gate, one change per iteration against a baseline, decision log. |
 | `unslop` | Implementation: fix root causes, no bloat, no shortcuts. Run the skill on prose you write. |
 | `verification` | Run deterministic checks and tests until green before saying done. |
 | `recall` | Find corrections the user keeps repeating in past transcripts. Propose each as a lint rule, or a `CLAUDE.md` line if it cannot be linted. |
@@ -17,7 +18,6 @@ Every session starts in `development`. The user switches by typing a command. A 
 | `pair-mentor` | The user writes the code. Never write the full solution. |
 | `active-recall` | Test understanding, then make flashcards. |
 
-- The skills come from the `gonel` plugin, so they may be listed as `gonel:<name>`.
 - The skills come from the `gonel` plugin, so they may be listed as `gonel:<name>`.
 - Do not use the three learning skills in development mode unless the user asks for them.
 - Do not add other planning or execution skills on top.
