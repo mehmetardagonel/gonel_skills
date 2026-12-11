@@ -9,7 +9,7 @@ Every session starts in `development`. The user switches by typing a command. A 
 
 | Skill | Owns |
 |---|---|
-| `grill-me` | Clarify requirements and lock the plan, in Plan Mode, before any edit. |
+| `grill-me` | Clarify requirements and lock the plan before any edit. Runs outside Plan Mode, because its question pages must be published; Plan Mode is used only to write the final plan. |
 | `iterate` | Optional, only for work judged by a metric: necessity gate, one change per iteration against a baseline, decision log. |
 | `unslop` | Implementation: fix root causes, no bloat, no shortcuts. Run the skill on prose you write. |
 | `verification` | Run deterministic checks and tests until green before saying done. |
