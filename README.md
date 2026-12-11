@@ -25,7 +25,7 @@ Modu Claude değil, plugin'in hook'u değiştirir. Yazılan komuta bakar ve `~/.
 
 **unslop.** Yapay zekâ kokan yazıyı temizler: dolgu cümleler, abartılı kelimeler, gereksiz kalıplar. Kod değil, metin düzenler. Kök nedeni düzeltme ve şişirmeme kuralı `hooks/rules.md` içinde.
 
-**verification.** "Bitti" demeden önce gerçek çıktıya bakmayı zorunlu tutar. "Derlendi" kanıt sayılmaz.
+**verification.** "Bitti" demeden önce gerçek çıktıya bakmayı zorunlu tutar. "Derlendi" kanıt sayılmaz. Testlerin de laf kalabalığı olmamasını ister: davranışı dış arayüzden test et, beklenen değeri koddan bağımsız bir kaynaktan al, kırılabildiğini bir kez gör, sırf kapsama için test yazma. Kaliteyi unit test değil değerlendirme düzeneği ölçer.
 
 **recall.** Geçmiş sohbetlerden, git'ten ve issue'lardan nerede kaldığımı çıkarır. Tekrarlanan düzeltmeleri lint kuralına ya da `CLAUDE.md` satırına çevirme kuralı `hooks/rules.md` içinde.
 

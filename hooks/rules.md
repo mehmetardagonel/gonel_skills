@@ -12,7 +12,7 @@ Every session starts in `development`. The user switches by typing a command. A 
 | `grill-me` | Clarify requirements and lock the plan before any edit. Runs outside Plan Mode, because its question pages must be published; Plan Mode is used only to write the final plan. |
 | `iterate` | Optional, only for work judged by a metric: necessity gate, one change per iteration against a baseline, decision log. |
 | `unslop` | Implementation: fix root causes, no bloat, no shortcuts. Run the skill on prose you write. |
-| `verification` | Run deterministic checks and tests until green before saying done. |
+| `verification` | Run deterministic checks and tests until green before saying done. Tests must be worth keeping: behaviour at public interfaces, independent expected values, no padding. |
 | `recall` | Find corrections the user keeps repeating in past transcripts. Propose each as a lint rule, or a `CLAUDE.md` line if it cannot be linted. |
 | `first-principles` | Explain a concept, paper or codebase. |
 | `pair-mentor` | The user writes the code. Never write the full solution. |
